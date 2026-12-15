@@ -7,7 +7,8 @@ services:
       context: ./apache
       dockerfile: apache.dockerfile
     hostname: "apache.container"
-    container_name: "apache"
+    container_name: "apache-ai"
+    restart: no
     volumes:
       - ${SITES_ROOT}:/var/www/html/
     environment:
@@ -24,7 +25,8 @@ services:
       context: ./php-fpm
       dockerfile: php.dockerfile
     hostname: "fpm.container"
-    container_name: "fpm"
+    container_name: "fpm-ai"
+    restart: no
     volumes:
       - ${SITES_ROOT}:/var/www/html/
     ports:
@@ -39,27 +41,29 @@ services:
     image: redis:6.0-alpine
     command: ["redis-server", "--appendonly", "yes"]
     hostname: "redis.container"
-    container_name: "redis"
+    container_name: "redis-ai"
     ports:
       - 6379:6379
     networks:
       - dev
 
   mysql_db:
+    container_name: "mysql-ai"
     image: mysql:latest
     # command: --default-authentication-plugin=mysql_native_password
-    restart: always
+    restart: no
     environment:
       MYSQL_ROOT_PASSWORD: root
     volumes:
       - mysql_data:/var/lib/mysql
     ports:
-      - 3306:3306
+      - 3307:3306
     networks:
       - dev
   phpmyadmin:
+    container_name: "phpmyadmin-ai"
     image: phpmyadmin:latest
-    restart: always
+    restart: no
     environment:
       PMA_HOST: mysql_db
       PMA_ABSOLUTE_URI: http://localhost/phpmyadmin/
