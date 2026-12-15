@@ -8,6 +8,7 @@ services:
       dockerfile: apache.dockerfile
     hostname: "apache.container"
     container_name: "apache"
+    restart: no
     volumes:
       - ${SITES_ROOT}:/var/www/html/
     environment:
@@ -25,6 +26,7 @@ services:
       dockerfile: php.dockerfile
     hostname: "fpm.container"
     container_name: "fpm"
+    restart: no
     volumes:
       - ${SITES_ROOT}:/var/www/html/
     ports:
@@ -48,7 +50,7 @@ services:
   mysql_db:
     image: mysql:latest
     # command: --default-authentication-plugin=mysql_native_password
-    restart: always
+    restart: no
     environment:
       MYSQL_ROOT_PASSWORD: root
     volumes:
@@ -59,7 +61,7 @@ services:
       - dev
   phpmyadmin:
     image: phpmyadmin:latest
-    restart: always
+    restart: no
     environment:
       PMA_HOST: mysql_db
       PMA_ABSOLUTE_URI: http://localhost/phpmyadmin/
